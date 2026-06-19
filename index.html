@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Work Hours Calculator | Calculate Your Timesheet in Seconds</title>
+<meta name="description" content="Free work hours calculator and time card calculator. Enter start and end time to calculate work hours, overtime, and pay instantly. No sign-up needed.">
+<link rel="canonical" href="https://payhourcalc.com/">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Free Work Hours Calculator | PayHourCalc">
+<meta property="og:description" content="Calculate work hours, overtime, and estimated pay instantly. Free time card calculator with weekly timesheet and PDF/CSV export.">
+<meta property="og:url" content="https://payhourcalc.com/">
+<meta property="og:image" content="https://payhourcalc.com/images/og-cover.jpg">
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Free Work Hours Calculator | PayHourCalc">
+<meta name="twitter:description" content="Calculate work hours, overtime, and estimated pay instantly — free and accurate.">
+<meta name="twitter:image" content="https://payhourcalc.com/images/og-cover.jpg">
+
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230F766E'/><circle cx='50' cy='48' r='22' fill='none' stroke='%23FACC15' stroke-width='6'/><line x1='50' y1='48' x2='50' y2='34' stroke='%23FACC15' stroke-width='5' stroke-linecap='round'/><line x1='50' y1='48' x2='61' y2='52' stroke='%23FACC15' stroke-width='5' stroke-linecap='round'/></svg>">
+<link rel="stylesheet" href="css/style.css">
+
+<!-- REPLACE WITH YOUR ADSENSE CODE -->
+
+<!-- JSON-LD: WebApplication -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "PayHourCalc",
+  "url": "https://payhourcalc.com/",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Any",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "description": "Free online work hours calculator to compute worked hours, overtime, and estimated pay from start and end time."
+}
+</script>
+<!-- JSON-LD: FAQ -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How to calculate work hours?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Subtract your start time from your end time, then subtract any unpaid break time. For example, if you worked from 9:00 AM to 5:30 PM with a 30-minute break, that's 8.5 hours minus 0.5 hours, equaling 8 worked hours. PayHourCalc does this automatically, including overnight shifts that cross midnight." }
+    },
+    {
+      "@type": "Question",
+      "name": "What is overtime pay?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Overtime pay is extra compensation for hours worked beyond a standard threshold, typically 8 hours per day or 40 hours per week in the US. It's usually paid at 1.5 times (time-and-a-half) the regular hourly rate, though some employers or jurisdictions use different multipliers." }
+    },
+    {
+      "@type": "Question",
+      "name": "How to fill a timesheet?",
+      "acceptedAnswer": { "@type": "Answer", "text": "A timesheet should record the date, start time, end time, and any unpaid breaks for each work day. Add up the daily totals to get a weekly total, then separate regular hours from overtime hours if applicable. Our weekly calculator fills this out automatically and lets you export it as a CSV file." }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<header class="site-header">
+  <nav class="container nav">
+    <a href="index.html" class="logo">PayHour<span>Calc</span></a>
+    <div class="nav-links">
+      <a href="index.html" class="active">Calculator</a>
+      <a href="blog.html">Blog</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <div class="nav-right">
+      <button class="theme-toggle" aria-label="Toggle dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+      </button>
+      <button class="mobile-toggle" aria-label="Open menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
+      </button>
+    </div>
+  </nav>
+  <div class="mobile-menu">
+    <a href="index.html" class="active">Calculator</a>
+    <a href="blog.html">Blog</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+  </div>
+</header>
+
+<main>
+  <!-- HERO + CALCULATOR (above the fold) -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-head">
+        <span class="eyebrow">Free · No sign-up · Instant results</span>
+        <h1>Calculate your <span class="accent">work hours</span> in seconds</h1>
+        <p>Enter a start time and end time to get worked hours, overtime, and estimated pay — instantly, accurately, and free.</p>
+      </div>
+
+      <div class="calc-card">
+        <div class="calc-tabs">
+          <button class="calc-tab active" data-target="panel-single">Single Day</button>
+          <button class="calc-tab" data-target="panel-week">Weekly Timesheet</button>
+        </div>
+
+        <div class="calc-body">
+
+          <!-- SINGLE DAY PANEL -->
+          <div class="calc-panel" id="panel-single">
+            <form id="singleCalcForm">
+              <div class="field-grid">
+                <div class="field">
+                  <label for="startTime">Start time</label>
+                  <input type="time" id="startTime" value="09:00" required>
+                </div>
+                <div class="field">
+                  <label for="endTime">End time</label>
+                  <input type="time" id="endTime" value="17:30" required>
+                </div>
+                <div class="field">
+                  <label for="breakMinutes">Break (minutes)</label>
+                  <input type="number" id="breakMinutes" min="0" step="5" value="30" placeholder="0">
+                </div>
+              </div>
+
+              <button type="button" class="advanced-toggle" id="singleAdvToggle">
+                Advanced options (hourly rate, overtime rules)
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg>
+              </button>
+              <div class="advanced-panel" id="singleAdvPanel">
+                <div class="field">
+                  <label for="hourlyRate">Hourly rate ($)</label>
+                  <input type="number" id="hourlyRate" min="0" step="0.01" placeholder="e.g. 20.00">
+                </div>
+                <div class="field">
+                  <label for="otThreshold">Overtime after (hours)</label>
+                  <input type="number" id="otThreshold" min="0" step="0.5" value="8">
+                </div>
+                <div class="field">
+                  <label for="otMultiplier">Overtime multiplier</label>
+                  <input type="number" id="otMultiplier" min="1" step="0.1" value="1.5">
+                </div>
+              </div>
+
+              <div class="error-msg" id="singleError"></div>
+
+              <div class="calc-actions">
+                <button type="submit" class="btn btn-primary">Calculate hours</button>
+                <button type="button" class="btn btn-ghost" id="singleClearBtn">Clear</button>
+                <button type="button" class="btn btn-ghost" id="singleExportCsv">Export CSV</button>
+                <button type="button" class="btn btn-ghost" id="singlePrintBtn">Print</button>
+              </div>
+            </form>
+
+            <div class="display-board" id="singleResults" style="display:none;">
+              <div class="display-cell">
+                <div class="display-label">Total worked</div>
+                <div class="display-value" id="resTotal">0h 00m</div>
+              </div>
+              <div class="display-cell">
+                <div class="display-label">Regular hours</div>
+                <div class="display-value dim" id="resRegular">0h 00m</div>
+              </div>
+              <div class="display-cell">
+                <div class="display-label">Overtime hours</div>
+                <div class="display-value dim" id="resOvertime">0h 00m</div>
+              </div>
+              <div class="display-cell">
+                <div class="display-label">Estimated pay</div>
+                <div class="display-value dim" id="resPay">—</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- WEEKLY PANEL -->
+          <div class="calc-panel hidden" id="panel-week">
+            <div class="week-table-wrap">
+              <table class="week-table">
+                <thead>
+                  <tr><th>Day</th><th>Start</th><th>End</th><th>Break (min)</th><th>Total</th></tr>
+                </thead>
+                <tbody id="weekTableBody"></tbody>
+              </table>
+            </div>
+
+            <button type="button" class="advanced-toggle" id="weekAdvToggle">
+              Advanced options (hourly rate, overtime rules)
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg>
+            </button>
+            <div class="advanced-panel" id="weekAdvPanel">
+              <div class="field">
+                <label for="weekHourlyRate">Hourly rate ($)</label>
+                <input type="number" id="weekHourlyRate" min="0" step="0.01" placeholder="e.g. 20.00">
+              </div>
+              <div class="field">
+                <label for="weekOtThreshold">Overtime after (hrs/day)</label>
+                <input type="number" id="weekOtThreshold" min="0" step="0.5" value="8">
+              </div>
+              <div class="field">
+                <label for="weekOtMultiplier">Overtime multiplier</label>
+                <input type="number" id="weekOtMultiplier" min="1" step="0.1" value="1.5">
+              </div>
+              <div class="field" style="grid-column: 1 / -1;">
+                <label for="weeklyOtMode">Overtime calculated</label>
+                <select id="weeklyOtMode">
+                  <option value="daily">Per day (daily threshold above)</option>
+                  <option value="weekly">Per week (over 40h total)</option>
+                </select>
+                <span class="field-hint">Your data is saved automatically in this browser — nothing is sent anywhere.</span>
+              </div>
+            </div>
+
+            <div class="calc-actions">
+              <button type="button" class="btn btn-ghost" id="weekClearBtn">Clear week</button>
+              <button type="button" class="btn btn-ghost" id="weekExportCsv">Export CSV</button>
+              <button type="button" class="btn btn-ghost" id="weekPrintBtn">Print</button>
+            </div>
+
+            <div class="display-board">
+              <div class="display-cell">
+                <div class="display-label">Week total</div>
+                <div class="display-value" id="weekTotalHours">0h 00m</div>
+              </div>
+              <div class="display-cell">
+                <div class="display-label">Regular hours</div>
+                <div class="display-value dim" id="weekRegularHours">0h 00m</div>
+              </div>
+              <div class="display-cell">
+                <div class="display-label">Overtime hours</div>
+                <div class="display-value dim" id="weekOvertimeHours">0h 00m</div>
+              </div>
+              <div class="display-cell">
+                <div class="display-label">Estimated pay</div>
+                <div class="display-value dim" id="weekTotalPay">—</div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="container">
+    <div class="adsense-slot leaderboard" data-slot="home-top" data-size="728x90"></div>
+  </div>
+
+  <!-- WHY USE -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Why PayHourCalc</span>
+        <h2>Built for accuracy, not guesswork</h2>
+        <p>A focused tool that does one thing extremely well: turn clock times into exact hours and pay.</p>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div>
+          <h3>Handles overnight shifts</h3>
+          <p>Working a night shift that crosses midnight? PayHourCalc detects it automatically and calculates the correct duration — no manual math needed.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg></div>
+          <h3>Custom overtime rules</h3>
+          <p>Set your own overtime threshold and multiplier — perfect for different state laws, union contracts, or company policies.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M7 14l4-4 4 4 5-6"/></svg></div>
+          <h3>Weekly timesheet view</h3>
+          <p>Fill in all 7 days, get an automatic weekly total, regular vs. overtime split, and estimated total pay — saved in your browser as you type.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><path d="M7 10l5 5 5-5M12 15V3"/></svg></div>
+          <h3>Export to CSV instantly</h3>
+          <p>Download a clean, ready-to-use CSV timesheet for payroll, invoicing, or your own records — no account or installation required.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></div>
+          <h3>Works on any device</h3>
+          <p>Phone, tablet, or desktop — the calculator adapts cleanly to your screen, with a dark mode that's easy on the eyes for night-shift workers.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+          <h3>100% private</h3>
+          <p>All calculations happen directly in your browser. Your hours, rate, and schedule are never uploaded or stored on any server.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">How it works</span>
+        <h2>Three steps to your exact hours</h2>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <h3>Enter your times</h3>
+          <p>Type or pick your start time, end time, and any unpaid break — for one day or a full week.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <h3>Add pay details (optional)</h3>
+          <p>Enter your hourly rate and overtime rules under "Advanced options" to see an estimated paycheck.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <h3>Get instant results</h3>
+          <p>See your total, regular, and overtime hours instantly — then export to CSV or print for your records.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LATEST BLOG POSTS -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">From the blog</span>
+        <h2>Guides on timesheets, overtime &amp; pay</h2>
+      </div>
+      <div class="blog-grid" id="homeBlogGrid">
+        <div class="skeleton" style="height:320px;"></div>
+        <div class="skeleton" style="height:320px;"></div>
+        <div class="skeleton" style="height:320px;"></div>
+      </div>
+      <div class="text-center" style="margin-top:32px;">
+        <a href="blog.html" class="btn btn-ghost">View all articles</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section section-alt">
+    <div class="container" style="max-width:760px;">
+      <div class="section-head">
+        <span class="eyebrow">FAQ</span>
+        <h2>Common questions</h2>
+      </div>
+      <div class="faq-group">
+        <div class="faq-item">
+          <button class="faq-q">How to calculate work hours?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg></button>
+          <div class="faq-a">Subtract your start time from your end time, then subtract any unpaid break time. For example, 9:00 AM to 5:30 PM is 8.5 hours; minus a 30-minute break, that's 8 worked hours. PayHourCalc does this automatically, including overnight shifts.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">What is overtime pay?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg></button>
+          <div class="faq-a">Overtime pay is extra compensation for hours worked beyond a standard threshold — typically 8 hours per day or 40 hours per week in the US. It's usually paid at 1.5x the regular rate, though this varies by employer and jurisdiction.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">How to fill a timesheet?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg></button>
+          <div class="faq-a">Record the date, start time, end time, and any unpaid breaks for each work day, then total the hours. Our weekly calculator does this automatically and lets you export a ready-made CSV file.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">Does PayHourCalc store my data?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg></button>
+          <div class="faq-a">No. All calculations run locally in your browser. Your weekly timesheet is saved only on your own device using browser storage, never on our servers.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">Can I calculate overnight shifts?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg></button>
+          <div class="faq-a">Yes. If your end time is earlier than your start time, PayHourCalc automatically assumes the shift crosses midnight and calculates the correct duration.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="logo">PayHour<span>Calc</span></a>
+        <p>A free, fast, and private work hours calculator — built for employees, freelancers, and small businesses.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Tool</h4>
+        <ul>
+          <li><a href="index.html">Single day calculator</a></li>
+          <li><a href="index.html#panel-week">Weekly timesheet</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="blog.html">Blog</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="privacy.html">Privacy Policy</a></li>
+          <li><a href="terms.html">Terms of Service</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year></span> PayHourCalc.com — All rights reserved.</span>
+      <span>Made for people who'd rather not do timesheet math by hand.</span>
+    </div>
+  </div>
+</footer>
+
+<button class="back-to-top" aria-label="Back to top">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
+
+<script src="js/main.js"></script>
+<script src="js/calculator.js"></script>
+<script src="js/adsense.js"></script>
+<script src="js/blog.js"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    if (window.PayHourBlog) window.PayHourBlog.renderHomeGrid('homeBlogGrid', 3);
+  });
+</script>
+</body>
+</html>
